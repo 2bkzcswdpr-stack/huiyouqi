@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>你最像谁 · 后会友期友情体质测试</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
+<style>
+  :root{
+    --paper:#F7F3E9;
+    --ink:#23302A;
+    --ink-soft:#5E6B62;
+    --green:#2E4B3B;
+    --green-2:#3F6350;
+    --clay:#C0603C;
+    --line:#E2D9C6;
+    --card:#FFFDF8;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(1200px 500px at 12% -8%, rgba(192,96,60,.10), transparent 62%),
+      radial-gradient(900px 500px at 92% 4%, rgba(46,75,59,.10), transparent 60%),
+      radial-gradient(700px 600px at 50% 108%, rgba(46,75,59,.08), transparent 60%);
+  }
+  .grain{
+    position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(rgba(35,48,42,.10) .5px, transparent .6px);
+    background-size:3px 3px;
+  }
+  #app{
+    position:relative;z-index:1;
+    max-width:520px;
+    margin:0 auto;
+    padding:26px 22px calc(40px + env(safe-area-inset-bottom));
+    min-height:100vh;
+  }
+  .screen{display:none;animation:fadeUp .5s ease both;}
+  .screen.active{display:block;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:none;}}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  .serif{font-family:"Noto Serif SC","Songti SC",serif;}
+  .kicker{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;letter-spacing:.16em;color:var(--green-2);
+  }
+  .kicker .dot{width:5px;height:5px;border-radius:50%;background:var(--clay);display:inline-block;}
+  .btn{
+    display:block;width:100%;border:0;cursor:pointer;
+    background:var(--green);color:#FBF7ED;
+    font-family:"Noto Serif SC",serif;font-size:17px;font-weight:600;letter-spacing:.08em;
+    padding:17px 20px;border-radius:999px;
+    box-shadow:0 12px 24px -14px rgba(46,75,59,.85);
+    transition:transform .16s ease, background .2s ease;
+  }
+  .btn:active{transform:scale(.97);background:#26402F;}
+  .btn.ghost{
+    background:transparent;color:var(--ink-soft);border:1px solid var(--line);
+    box-shadow:none;font-weight:400;font-size:14px;letter-spacing:.04em;padding:13px;
+  }
+  .btn.ghost:active{background:rgba(46,75,59,.05);}
+
+  /* ===== 封面 ===== */
+  .cover{padding-top:14px;}
+  .cover h1{
+    font-family:"Noto Serif SC",serif;
+    font-size:44px;line-height:1.22;font-weight:900;
+    letter-spacing:.01em;margin:20px 0 0;
+  }
+  .cover h1 em{font-style:normal;color:var(--clay);position:relative;white-space:nowrap;}
+  .cover h1 em::after{
+    content:"";position:absolute;left:0;right:0;bottom:4px;height:8px;
+    background:rgba(192,96,60,.16);border-radius:2px;z-index:-1;
+  }
+  .cover .lead{
+    margin:18px 0 0;font-size:14.5px;color:var(--ink-soft);line-height:1.9;max-width:26em;
+  }
+  .cover .lead-2{
+    margin-top:10px;font-family:"Noto Serif SC",serif;font-size:17px;
+    color:var(--green);letter-spacing:.02em;
+  }
+  .cast{margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px;}
+  .cast span{
+    font-size:12.5px;color:var(--green-2);
+    border:1px solid var(--line);background:rgba(255,253,248,.7);
+    padding:5px 11px;border-radius:999px;letter-spacing:.03em;
+  }
+  .cast span i{font-style:normal;color:#9AA79E;margin-right:4px;font-size:11px;}
+  .cover .cta{margin-top:26px;}
+  .cover .note{margin:14px 0 0;text-align:center;font-size:11.5px;color:#98A49B;letter-spacing:.04em;}
+  .mountains{margin-top:24px;opacity:.75;}
+  .mountains svg{display:block;width:100%;height:auto;}
+
+  /* ===== 答题 ===== */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    font-size:12px;color:#8C988F;letter-spacing:.12em;margin-bottom:14px;
+  }
+  .topbar .cnt b{color:var(--green);font-weight:600;font-size:14px;}
+  .bar{height:3px;border-radius:99px;background:rgba(46,75,59,.12);overflow:hidden;margin-bottom:32px;}
+  .bar i{
+    display:block;height:100%;width:0;border-radius:99px;
+    background:linear-gradient(90deg,var(--green),var(--green-2));
+    transition:width .45s cubic-bezier(.3,.8,.2,1);
+  }
+  .qwrap{animation:fadeIn .4s ease both;}
+  .qnum{font-family:"Noto Serif SC",serif;font-size:12px;color:var(--clay);letter-spacing:.22em;margin-bottom:10px;}
+  .qtext{
+    font-family:"Noto Serif SC",serif;font-size:23px;line-height:1.55;font-weight:700;
+    margin:0 0 24px;letter-spacing:.01em;
+  }
+  .opts{display:flex;flex-direction:column;gap:11px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:12px;
+    text-align:left;width:100%;cursor:pointer;
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:16px 16px 16px 14px;
+    font-family:inherit;font-size:15px;line-height:1.6;color:var(--ink);
+    transition:border-color .18s ease, transform .14s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .opt .mark{
+    flex:0 0 auto;width:22px;height:22px;border-radius:50%;
+    border:1px solid #CFC5B0;color:#A9B3AA;
+    font-size:11px;display:flex;align-items:center;justify-content:center;margin-top:1px;
+  }
+  .opt span.t{flex:1;}
+  .opt:active{transform:scale(.985);}
+  .opt.chosen{border-color:var(--green);background:#F1F5EF;}
+  .opt.chosen .mark{background:var(--green);border-color:var(--green);color:#fff;}
+  .qfoot{margin-top:18px;display:flex;justify-content:space-between;align-items:center;}
+  .back{
+    background:none;border:0;padding:6px 0;cursor:pointer;
+    font-family:inherit;font-size:13px;color:#939F96;letter-spacing:.04em;
+  }
+  .back:disabled{opacity:.35;cursor:default;}
+  .hint{font-size:11.5px;color:#A9B3AA;letter-spacing:.06em;}
+
+  /* ===== 结果 ===== */
+  .res-head{text-align:center;padding-top:6px;}
+  .res-head .label{font-size:12px;letter-spacing:.3em;color:#8C988F;}
+  .res-name{
+    font-family:"Noto Serif SC",serif;font-size:46px;font-weight:900;
+    line-height:1.15;margin:12px 0 0;letter-spacing:.04em;
+  }
+  .res-name small{
+    display:block;font-family:"Noto Sans SC",sans-serif;font-size:11.5px;font-weight:400;
+    letter-spacing:.12em;color:#98A49B;margin-top:8px;
+  }
+  .res-type{
+    display:inline-block;margin-top:16px;
+    border:1px solid var(--green);color:var(--green);
+    padding:5px 15px;border-radius:999px;font-size:13px;letter-spacing:.14em;
+  }
+  .match{margin:20px auto 0;display:flex;align-items:baseline;justify-content:center;gap:6px;color:var(--clay);}
+  .match b{font-family:"Noto Serif SC",serif;font-size:30px;font-weight:700;line-height:1;}
+  .match span{font-size:11.5px;letter-spacing:.14em;color:#A08A7C;}
+
+  .card{
+    margin-top:20px;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:24px 22px;
+    box-shadow:0 24px 40px -38px rgba(35,48,42,.65);
+  }
+  .tagline{
+    font-family:"Noto Serif SC",serif;font-size:19px;line-height:1.6;font-weight:600;
+    margin:0 0 12px;color:var(--green);
+  }
+  .desc{margin:0;font-size:14.5px;line-height:1.95;color:#3D4A43;text-align:justify;}
+  .sec-label{
+    display:flex;align-items:center;gap:8px;
+    font-size:11px;letter-spacing:.24em;color:#9AA79E;
+    margin:22px 0 12px;
+  }
+  .sec-label::after{content:"";flex:1;height:1px;background:var(--line);}
+  .bullets{list-style:none;margin:0;padding:0;}
+  .bullets li{
+    position:relative;padding-left:16px;font-size:14px;line-height:1.85;color:#3D4A43;
+    margin-bottom:6px;
+  }
+  .bullets li::before{
+    content:"";position:absolute;left:2px;top:11px;width:6px;height:1.5px;
+    background:var(--clay);border-radius:2px;
+  }
+  .quote{margin-top:18px;padding:14px 16px 13px 16px;border-left:2px solid var(--clay);background:#FBF6EC;border-radius:0 12px 12px 0;}
+  .quote .q-label{font-size:10.5px;letter-spacing:.2em;color:#A08A7C;display:block;margin-bottom:5px;}
+  .quote p{margin:0;font-family:"Noto Serif SC",serif;font-size:15.5px;line-height:1.8;color:#3A2E27;}
+
+  .friend{display:flex;flex-direction:column;gap:8px;}
+  .friend .fname{font-family:"Noto Serif SC",serif;font-size:28px;font-weight:700;line-height:1.3;letter-spacing:.04em;}
+  .friend .ftype{font-size:12px;letter-spacing:.14em;color:var(--clay);}
+  .freason{margin:6px 0 0;font-size:14.5px;line-height:1.9;color:#3D4A43;text-align:justify;}
+
+  .tip-card{background:#F3F5EC;border-color:#DCE3D3;}
+  .tip-text{margin:0;font-size:14.5px;line-height:1.95;color:#3A463E;text-align:justify;}
+  .tip-end{
+    margin:14px 0 0;padding-top:14px;border-top:1px dashed #D3DCC9;
+    font-family:"Noto Serif SC",serif;font-size:13px;line-height:1.8;color:#7C8A7F;
+  }
+
+  .res-actions{margin-top:22px;display:flex;flex-direction:column;gap:10px;}
+  .footnote{
+    margin-top:22px;font-size:11px;line-height:1.8;color:#A9B3AA;text-align:center;letter-spacing:.02em;
+  }
+  .toast{
+    position:fixed;left:50%;bottom:38px;transform:translate(-50%,16px);
+    background:rgba(35,48,42,.94);color:#F6F1E5;font-size:13px;
+    padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;z-index:20;white-space:nowrap;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+  @media (max-width:380px){
+    .cover h1{font-size:37px;}
+    .qtext{font-size:21px;}
+    .res-name{font-size:38px;}
+  }
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<div id="app">
+
+  <!-- ===== 视图：封面 ===== -->
+  <section class="screen active cover" id="screen-intro">
+    <div class="kicker"><span class="dot"></span>后会友期 · 友情体质测试</div>
+    <h1 class="serif">你最像<br><em>哪一个</em>？</h1>
+    <p class="lead">
+      十八天高原旅行，四对走散的旧友。<br>
+      八个人，八种把朋友弄丢的方式。<br>
+      20 道题，测出你最像谁。
+    </p>
+    <p class="lead lead-2">以及，你最想和谁做朋友。</p>
+
+    <div class="cast">
+      <span><i>01</i>张萌</span>
+      <span><i>02</i>马天宇</span>
+      <span><i>03</i>厉娜</span>
+      <span><i>04</i>许飞</span>
+      <span><i>05</i>文吉儿</span>
+      <span><i>06</i>王子璇</span>
+      <span><i>07</i>青稚</span>
+      <span><i>08</i>白小纯</span>
+    </div>
+
+    <div class="cta">
+      <button class="btn" id="startBtn">开始测试</button>
+      <p class="note">20 题 · 约 3 分钟 · 仅供娱乐</p>
+    </div>
+
+    <div class="mountains" aria-hidden="true">
+      <svg viewBox="0 0 400 96" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0 96 L64 44 L104 70 L150 26 L204 78 L246 52 L300 88 L344 60 L400 96 Z" fill="#DFE5D8"/>
+        <path d="M0 96 L52 66 L96 84 L140 56 L190 90 L232 72 L286 96 L330 78 L400 96 Z" fill="#C9D4C4"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===== 视图：答题 ===== -->
+  <section class="screen" id="screen-quiz">
+    <div class="topbar">
+      <span class="cnt"><b id="qIdx">01</b> / 20</span>
+      <span>友情体质测试</span>
+    </div>
+    <div class="bar"><i id="barFill"></i></div>
+
+    <div class="qwrap" id="qwrap">
+      <div class="qnum" id="qNum">Q 01</div>
+      <h2 class="qtext serif" id="qText"></h2>
+      <div class="opts" id="opts"></div>
+    </div>
+
+    <div class="qfoot">
+      <button class="back" id="backBtn">← 上一题</button>
+      <span class="hint">凭直觉选，别想太久</span>
+    </div>
+  </section>
+
+  <!-- ===== 视图：结果 ===== -->
+  <section class="screen" id="screen-result">
+    <div class="res-head">
+      <div class="label">你最像</div>
+      <h2 class="res-name serif" id="resName"></h2>
+      <div class="res-type" id="resType"></div>
+      <div class="match"><b id="resPct">0</b><span>% 相似度</span></div>
+    </div>
+
+    <div class="card">
+      <p class="tagline" id="resTag"></p>
+      <p class="desc" id="resDesc"></p>
+      <div class="sec-label">像在哪里</div>
+      <ul class="bullets" id="resTraits"></ul>
+      <div class="quote">
+        <span class="q-label">如果重逢，你会说</span>
+        <p id="resLine"></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-label" style="margin-top:0">最想和谁做朋友</div>
+      <div class="friend">
+        <div class="fname" id="wantName"></div>
+        <div class="ftype" id="wantType"></div>
+        <p class="freason" id="wantReason"></p>
+      </div>
+    </div>
+
+    <div class="card tip-card">
+      <div class="sec-label" style="margin-top:0">温馨提示</div>
+      <p class="tip-text" id="tipText"></p>
+      <p class="tip-end">友情没有标准答案。走散过的人，也值得被好好想起。</p>
+    </div>
+
+    <div class="res-actions">
+      <button class="btn" id="shareBtn">复制我的结果</button>
+      <button class="btn ghost" id="againBtn">再测一次</button>
+    </div>
+
+    <p class="footnote">
+      测试依据《后会友期》八位嘉宾在节目中呈现的性格印象设计，结果仅供娱乐。<br>
+      《后会友期》由芒果TV播出。
+    </p>
+  </section>
+
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ===== 嘉宾数据：p=像谁，w=想和谁做朋友 ===== */
+  var GUESTS = [
+    {
+      id:"meng", name:"张萌", sub:"", type:"直球护短型",
+      tag:"我的关心，都长着刺。",
+      desc:"你是把“我在乎你”说成“你怎么又这样”的人。边界感强，敢当面问，也敢替朋友挡枪；最受不了的是被当成外人，一句“这事你没必要知道”就能让你瞬间冷下来。",
+      traits:["有话不憋着，难听也先讲出来","朋友被说一句，你能顶回去十句","最怕被排除在外，一句“你别管”就能点着你"],
+      line:"当年我话说重了，但我是真的把你当自己人。",
+      wantReason:"你需要一个敢替你拍板、也敢在你被为难时站出来的人。她嘴上不饶人，但从不让你一个人面对。",
+      tip:"你的直率是保护自己，也可能不小心扎到人。下次想说“为你好”之前，先问一句“你需要我怎么做”。"
+    },
+    {
+      id:"tianyu", name:"马天宇", sub:"", type:"沉默记事型",
+      tag:"我什么都没说，但我都记得。",
+      desc:"你不擅长表达，却把每个细节都收着：谁不吃香菜，谁那年随口说过想要一个马克杯。冲突一来你先退一步，宁可自己消化，也不想把场面弄难看。",
+      traits:["记得别人随口说的小事，却很少提自己的","冲突来了先退一步，习惯说“算了”","关心都藏在动作里，从不说重话"],
+      line:"那句“算了”，其实我有一堆话没说。",
+      wantReason:"你需要一个不追问、不评判，却把你随口说的话都记住的人。和他相处，你不用解释自己。",
+      tip:"你把情绪都收起来了，别人不是不在意，只是不知道。偶尔说一句“我其实有点难受”，关系会近很多。"
+    },
+    {
+      id:"lina", name:"厉娜", sub:"", type:"骄傲等定型",
+      tag:"我不是不想你，我是在等你先。",
+      desc:"你把尊严看得比和解重。你会把聊天框点开又关掉，会在别人提起TA时轻描淡写地说“早不联系了”，再一个人把当年的事想很多遍。",
+      traits:["聊天框点开又关掉，最后什么都没发","嘴上说“早不联系了”，心里想了很多遍","要的不是赢，是对方先承认这段关系值得"],
+      line:"我等了很多年，其实只要你一句“我想你了”。",
+      wantReason:"你需要一个安静但一直在的人。她不会天天找你，可你真出事时，她一定出现。",
+      tip:"你把“先开口”当成输，其实那只是把选择权交了出去。想联系就联系，骄傲不会替你留住人。"
+    },
+    {
+      id:"xufei", name:"许飞", sub:"", type:"执着追问型",
+      tag:"我一定要把那句话问清楚。",
+      desc:"你受不了悬而未决。关系一有裂缝，你想的是坐下来把话摊开，哪怕过程难看。你热情、主动、愿意先低头，只是有时用力过猛。",
+      traits:["受不了悬而未决，一定要把话问清楚","愿意先低头，也觉得先低头不丢人","用力的时候有点猛，容易把人逼到墙角"],
+      line:"我们能不能，把当年那件事说清楚？",
+      wantReason:"你需要一个先伸手的人。他受不了冷战，会把话摊开，不让你在猜测里耗着。",
+      tip:"你的执着很珍贵，但追问到第三遍，对方听到的就不是关心而是压力。留一点空间，答案会自己回来。"
+    },
+    {
+      id:"wenjier", name:"文吉儿", sub:"", type:"高浓度唯一型",
+      tag:"我要的不是朋友，是“最好的那个”。",
+      desc:"你给的感情浓度很高，也希望被同样浓度地回应。你会记得纪念日，会介意TA身边出现新的人，会在心里悄悄给关系排位。",
+      traits:["感情给得很满，也希望被同样满地回应","会记得日子，会介意新出现的人","别人说你想太多，你只是把这段关系看得重"],
+      line:"我只想知道，那几年我是不是也曾是你最好的朋友。",
+      wantReason:"你需要一个把你放在第一位的人。她给的感情浓度很高，会让你确定自己是被偏爱的那个。",
+      tip:"把一个人当成唯一，很容易让自己没有退路。多留几个能接住你的地方，你会松弛很多。"
+    },
+    {
+      id:"wangzixuan", name:"王子璇", sub:"", type:"慢半拍独立型",
+      tag:"我不是不在乎，我是后知后觉。",
+      desc:"你不喜欢被关系捆住，也觉得朋友不必唯一。很多情绪要过很久才反应过来，等你想说点什么，对方已经走远了。",
+      traits:["不喜欢被关系捆住，觉得朋友不必唯一","情绪总是慢半拍，等反应过来人已经走远","看起来洒脱，其实把舍不得藏在“都挺好”后面"],
+      line:"那时候我不懂你在意什么，现在好像懂了一点。",
+      wantReason:"你需要一个不绑架你、也不消耗你的人。和她相处很轻松，各自有生活，见面还是老样子。",
+      tip:"你的“都挺好”有时候是一种回避。在意就说，晚一点说，也比永远不说好。"
+    },
+    {
+      id:"qingzhi", name:"青稚", sub:"张庆波", type:"理性共赢型",
+      tag:"我以为把事做好，关系就不会坏。",
+      desc:"你习惯就事论事，目标清楚，讲效率也讲原则。冲突里你先想“怎么解决”，而不是“你难不难过”。你不是冷，只是把感情放在了事情后面。",
+      traits:["习惯就事论事，先想怎么解决","讲原则也讲效率，不太会说软话","把感情放在事情后面，回头才发现有人介意"],
+      line:"那件事我可能没错，但我确实忽略了你。",
+      wantReason:"你需要一个靠谱、能一起把事做成的人。他不太会哄人，但答应你的事一定做到。",
+      tip:"对事不对人没错，但人常常先需要被理解，才听得进道理。先说“我懂你的难处”，再说方案。"
+    },
+    {
+      id:"baixiaochun", name:"白小纯", sub:"陈礼根", type:"嘴硬心软型",
+      tag:"我说了狠话，但我一直没走。",
+      desc:"你情绪来得快，狠话张口就来，转头又替对方带饭、留位置。你较真、孩子气，也最容易心软。你嘴上说“恨比爱长久”，其实最先撑不住的是你。",
+      traits:["狠话张口就来，转头又替人带饭","较真、孩子气，也最容易心软","嘴上说“恨比爱长久”，最先撑不住的是你"],
+      line:"我那天说的都是气话，你别当真。",
+      wantReason:"你需要一个真诚又热闹的人。他嘴上损你，遇事第一个冲上来，也从不记你的仇。",
+      tip:"你的狠话，对方可能真的会记住。生气时先说“我现在有点上头”，比说完再后悔要好。"
+    }
+  ];
+
+  /* ===== 20 道题 ===== */
+  var QUESTIONS = [
+    {q:"断联多年的旧友突然发来消息，你的第一反应是？", opts:[
+      {t:"秒回，顺手把当年没问出口的话全问了", p:"xufei", w:"xufei"},
+      {t:"盯着屏幕很久，打了删、删了打，最后只回一个“在”", p:"tianyu", w:"tianyu"},
+      {t:"先回一句“你找我有事吗”，把边界摆在前面", p:"meng", w:"wangzixuan"},
+      {t:"客气地回两句，心里却把当年的事又翻了一遍", p:"lina", w:"lina"}
+    ]},
+    {q:"一群人聚会，你最常扮演的角色是？", opts:[
+      {t:"气氛组长，谁冷场我就点名谁", p:"meng", w:"baixiaochun"},
+      {t:"默默收尾的那一个，记得谁不吃香菜、谁不能喝酒", p:"tianyu", w:"tianyu"},
+      {t:"坐在角落观察，散场后才跟一个人说真心话", p:"lina", w:"lina"},
+      {t:"想到什么说什么，笑得最大声", p:"baixiaochun", w:"baixiaochun"}
+    ]},
+    {q:"关于友情的“唯一性”，你的真实想法是？", opts:[
+      {t:"我必须是TA最好的朋友，不然这段关系就没意义", p:"wenjier", w:"wenjier"},
+      {t:"不必唯一，但关键时刻TA得第一个想到我", p:"wangzixuan", w:"tianyu"},
+      {t:"朋友多很正常，别搞占有那一套", p:"qingzhi", w:"wangzixuan"},
+      {t:"我不查岗，但我心里有排名", p:"xufei", w:"lina"}
+    ]},
+    {q:"和朋友闹掰，最可能的导火索是？", opts:[
+      {t:"一句“我是为你好”，越过了线", p:"meng", w:"wangzixuan"},
+      {t:"有人中间传话，把话传歪了", p:"tianyu", w:"tianyu"},
+      {t:"我发现TA对别人也一样好", p:"wenjier", w:"wenjier"},
+      {t:"一起做事理念不合，谁也不肯让", p:"qingzhi", w:"qingzhi"}
+    ]},
+    {q:"吵完架之后，你通常会？", opts:[
+      {t:"等对方先开口，等不到就一辈子不开口", p:"lina", w:"xufei"},
+      {t:"主动去找TA，把话说清楚", p:"xufei", w:"xufei"},
+      {t:"装作没事，但从那以后默默撤掉一个位置", p:"wangzixuan", w:"wangzixuan"},
+      {t:"嘴上说无所谓，第二天还是给TA带了饭", p:"baixiaochun", w:"baixiaochun"}
+    ]},
+    {q:"你最怕朋友对你说哪句话？", opts:[
+      {t:"“你想多了”", p:"wenjier", w:"wenjier"},
+      {t:"“我们只是朋友而已”", p:"wangzixuan", w:"wangzixuan"},
+      {t:"“这事你没必要知道”", p:"meng", w:"meng"},
+      {t:"“算了，不说了”", p:"tianyu", w:"tianyu"}
+    ]},
+    {q:"一段友情里，你最看重的是？", opts:[
+      {t:"遇事第一个冲上来，敢替我说话", p:"baixiaochun", w:"meng"},
+      {t:"沉默也不尴尬，不用解释也懂", p:"lina", w:"lina"},
+      {t:"能一起把事做成，彼此都变得更强", p:"qingzhi", w:"qingzhi"},
+      {t:"不用天天联系，但一定在", p:"wangzixuan", w:"wangzixuan"}
+    ]},
+    {q:"如果只能对走散的那个人说一句，你会说？", opts:[
+      {t:"“我一直等你先联系我。”", p:"xufei", w:"xufei"},
+      {t:"“那几年，你有没有把我当唯一？”", p:"wenjier", w:"wenjier"},
+      {t:"“下次见面，把账算清楚，再喝一杯。”", p:"qingzhi", w:"qingzhi"},
+      {t:"“其实我早就不生气了，就是拉不下脸。”", p:"baixiaochun", w:"baixiaochun"}
+    ]},
+    {q:"朋友在饭桌上当众说了一句让你难堪的话，你会？", opts:[
+      {t:"当场怼回去，让TA知道我的边界", p:"meng", w:"meng"},
+      {t:"笑着带过去，回家自己消化", p:"tianyu", w:"tianyu"},
+      {t:"当场不说，但从那以后很少带TA出来", p:"lina", w:"lina"},
+      {t:"散场后直接问“你刚那句话什么意思”", p:"xufei", w:"xufei"}
+    ]},
+    {q:"朋友有了新的朋友圈，你的感觉是？", opts:[
+      {t:"心里不是滋味，会试探着问几句", p:"wenjier", w:"wenjier"},
+      {t:"替TA高兴，各自有各自的生活", p:"wangzixuan", w:"wangzixuan"},
+      {t:"先观察一阵，看TA会不会把我放后面", p:"lina", w:"lina"},
+      {t:"无所谓，我朋友也多", p:"qingzhi", w:"qingzhi"}
+    ]},
+    {q:"你更像哪一种“记得”？", opts:[
+      {t:"记得TA随口说过想要的每一样东西", p:"tianyu", w:"tianyu"},
+      {t:"记得TA哪天哪句话说重了", p:"lina", w:"lina"},
+      {t:"记得我们一起干成过的那件事", p:"qingzhi", w:"qingzhi"},
+      {t:"记得TA所有丢人的瞬间，并随时拿出来笑", p:"baixiaochun", w:"baixiaochun"}
+    ]},
+    {q:"深夜情绪崩了，你会？", opts:[
+      {t:"直接打电话给最信的那个人", p:"xufei", w:"xufei"},
+      {t:"发一条含糊的朋友圈，等人来问", p:"wenjier", w:"wenjier"},
+      {t:"自己扛过去，第二天照常上班上课", p:"wangzixuan", w:"lina"},
+      {t:"找个人出来吃夜宵，边吃边骂", p:"baixiaochun", w:"baixiaochun"}
+    ]},
+    {q:"朋友做了一件让你失望的事，你最可能？", opts:[
+      {t:"当面说清楚，说完就翻篇", p:"meng", w:"meng"},
+      {t:"嘴上说“没事”，心里给TA降了一级", p:"baixiaochun", w:"meng"},
+      {t:"装作不知道，怕把关系弄僵", p:"tianyu", w:"tianyu"},
+      {t:"冷静评估：这段关系还值不值得继续投入", p:"qingzhi", w:"qingzhi"}
+    ]},
+    {q:"你怎么表达“我在意你”？", opts:[
+      {t:"直接说，还要追问“你在意我吗”", p:"wenjier", w:"wenjier"},
+      {t:"送东西、记住细节，做多于说", p:"tianyu", w:"tianyu"},
+      {t:"帮你把麻烦事办了", p:"qingzhi", w:"qingzhi"},
+      {t:"嘴上损你，行动上护你", p:"meng", w:"meng"}
+    ]},
+    {q:"十八天高原旅行，你最受不了同行的人？", opts:[
+      {t:"什么都“都行”，从不拿主意", p:"baixiaochun", w:"meng"},
+      {t:"情绪一上来就翻旧账", p:"qingzhi", w:"qingzhi"},
+      {t:"全程自己玩，从不带你", p:"wenjier", w:"lina"},
+      {t:"什么都要管、什么都要问", p:"wangzixuan", w:"wangzixuan"}
+    ]},
+    {q:"你是那个愿意先主动的人吗？", opts:[
+      {t:"是，我先开口，无所谓", p:"xufei", w:"xufei"},
+      {t:"不是，我怕热脸贴冷屁股", p:"lina", w:"xufei"},
+      {t:"看值不值得，值得我就主动", p:"meng", w:"meng"},
+      {t:"我一般不主动，但我一直在", p:"wangzixuan", w:"baixiaochun"}
+    ]},
+    {q:"一段关系里，你最难说出口的是？", opts:[
+      {t:"“我需要你”", p:"lina", w:"lina"},
+      {t:"“我生气了”", p:"tianyu", w:"meng"},
+      {t:"“你能不能只对我这样”", p:"wenjier", w:"wenjier"},
+      {t:"“谢谢你”", p:"baixiaochun", w:"baixiaochun"}
+    ]},
+    {q:"朋友的成功，会让你？", opts:[
+      {t:"真心高兴，还要到处帮TA宣传", p:"baixiaochun", w:"baixiaochun"},
+      {t:"高兴，也悄悄和自己比一下", p:"xufei", w:"xufei"},
+      {t:"高兴，然后想我们能不能一起做点什么", p:"qingzhi", w:"qingzhi"},
+      {t:"高兴，但会想我们是不是越来越远了", p:"wangzixuan", w:"lina"}
+    ]},
+    {q:"你理想的友情画面是？", opts:[
+      {t:"两个人什么都能说，聊到凌晨", p:"wenjier", w:"wenjier"},
+      {t:"一年见两次，见面还是老样子", p:"wangzixuan", w:"wangzixuan"},
+      {t:"一起做事，彼此成就", p:"qingzhi", w:"qingzhi"},
+      {t:"有事一句话就到，平时互不打扰", p:"meng", w:"meng"}
+    ]},
+    {q:"如果这段友情最后没能和好，你会？", opts:[
+      {t:"难过很久，但不后悔说过真话", p:"meng", w:"meng"},
+      {t:"把TA放在心里一个不会再碰的位置", p:"lina", w:"lina"},
+      {t:"一直想“如果那天我多说一句”", p:"tianyu", w:"tianyu"},
+      {t:"再试一次，试到彻底没可能为止", p:"xufei", w:"xufei"}
+    ]}
+  ];
+
+  var state = { idx:0, answers:new Array(QUESTIONS.length).fill(null) };
+  var $ = function(id){ return document.getElementById(id); };
+
+  function show(id){
+    var all = document.querySelectorAll(".screen");
+    for(var i=0;i<all.length;i++){ all[i].classList.remove("active"); }
+    $(id).classList.add("active");
+    window.scrollTo(0,0);
+  }
+
+  function renderQuestion(){
+    var q = QUESTIONS[state.idx];
+    $("qIdx").textContent = ("0" + (state.idx+1)).slice(-2);
+    $("qNum").textContent = "Q " + ("0" + (state.idx+1)).slice(-2);
+    $("qText").textContent = q.q;
+    $("barFill").style.width = (state.idx / QUESTIONS.length * 100) + "%";
+
+    var wrap = $("opts");
+    wrap.innerHTML = "";
+    var letters = ["A","B","C","D"];
+
+    q.opts.forEach(function(o, i){
+      var b = document.createElement("button");
+      b.className = "opt";
+      b.type = "button";
+      if(state.answers[state.idx] === i){ b.classList.add("chosen"); }
+      b.innerHTML = '<span class="mark">' + letters[i] + '</span><span class="t"></span>';
+      b.querySelector(".t").textContent = o.t;
+      b.addEventListener("click", function(){ choose(i, b); });
+      wrap.appendChild(b);
+    });
+
+    $("backBtn").disabled = (state.idx === 0);
+
+    var qw = $("qwrap");
+    qw.style.animation = "none";
+    void qw.offsetWidth;
+    qw.style.animation = "fadeIn .4s ease both";
+  }
+
+  function choose(i, el){
+    state.answers[state.idx] = i;
+    var opts = document.querySelectorAll(".opt");
+    for(var k=0;k<opts.length;k++){ opts[k].classList.remove("chosen"); }
+    el.classList.add("chosen");
+    $("barFill").style.width = ((state.idx + 1) / QUESTIONS.length * 100) + "%";
+
+    setTimeout(function(){
+      if(state.idx < QUESTIONS.length - 1){
+        state.idx++;
+        renderQuestion();
+      } else {
+        compute();
+      }
+    }, 300);
+  }
+
+  function topOf(scores){
+    var best = null, bestScore = -1;
+    GUESTS.forEach(function(g){
+      var s = scores[g.id] || 0;
+      if(s > bestScore){ best = g; bestScore = s; }
+    });
+    return {guest:best, score:bestScore};
+  }
+
+  function compute(){
+    var like = {}, want = {};
+    GUESTS.forEach(function(g){ like[g.id] = 0; want[g.id] = 0; });
+
+    state.answers.forEach(function(ans, qi){
+      if(ans === null) return;
+      var o = QUESTIONS[qi].opts[ans];
+      like[o.p] = (like[o.p] || 0) + 3;
+      want[o.w] = (want[o.w] || 0) + 2;
+    });
+
+    var l = topOf(like);
+    var w = topOf(want);
+    renderResult(l.guest, l.score, w.guest);
+  }
+
+  function renderResult(g, pts, fg){
+    $("resName").innerHTML = "";
+    $("resName").appendChild(document.createTextNode(g.name));
+    if(g.sub){
+      var small = document.createElement("small");
+      small.textContent = "本名 " + g.sub;
+      $("resName").appendChild(small);
+    }
+    $("resType").textContent = g.type;
+    $("resTag").textContent = g.tag;
+    $("resDesc").textContent = g.desc;
+    $("resLine").textContent = g.line;
+
+    var maxPts = QUESTIONS.length * 3;
+    var pct = Math.round(76 + (pts / maxPts) * 22);
+    $("resPct").textContent = Math.min(98, Math.max(80, pct));
+
+    var ul = $("resTraits");
+    ul.innerHTML = "";
+    g.traits.forEach(function(t){
+      var li = document.createElement("li");
+      li.textContent = t;
+      ul.appendChild(li);
+    });
+
+    $("wantName").textContent = fg.name + (fg.sub ? "（" + fg.sub + "）" : "");
+    $("wantType").textContent = "友情类型 · " + fg.type;
+    $("wantReason").textContent = fg.wantReason;
+    $("tipText").textContent = g.tip;
+
+    show("screen-result");
+  }
+
+  $("startBtn").addEventListener("click", function(){
+    state.idx = 0;
+    state.answers = new Array(QUESTIONS.length).fill(null);
+    renderQuestion();
+    show("screen-quiz");
+  });
+
+  $("backBtn").addEventListener("click", function(){
+    if(state.idx > 0){ state.idx--; renderQuestion(); }
+  });
+
+  $("againBtn").addEventListener("click", function(){
+    state.idx = 0;
+    state.answers = new Array(QUESTIONS.length).fill(null);
+    renderQuestion();
+    show("screen-quiz");
+  });
+
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    setTimeout(function(){ t.classList.remove("show"); }, 1600);
+  }
+
+  $("shareBtn").addEventListener("click", function(){
+    var likeName = $("resName").childNodes[0] ? $("resName").childNodes[0].nodeValue : "";
+    var txt = "《后会友期》友情体质测试：" +
+      "我最像" + likeName + "（" + $("resType").textContent + "），" +
+      "最想和" + $("wantName").textContent + "做朋友。你呢？";
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast("结果文案已复制"); },
+      function(){ fallbackCopy(txt); });
+    } else {
+      fallbackCopy(txt);
+    }
+  });
+
+  function fallbackCopy(txt){
+    var ta = document.createElement("textarea");
+    ta.value = txt;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); toast("结果文案已复制"); }
+    catch(e){ toast("长按页面即可复制"); }
+    document.body.removeChild(ta);
+  }
+})();
+</script>
+</body>
+</html>
