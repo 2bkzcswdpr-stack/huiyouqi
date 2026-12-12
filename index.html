@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-<title>你最像谁 · 后会友期友情体质测试</title>
+<title>你最像谁 · 友情体质测试</title>
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" />
 <style>
   :root{
@@ -233,24 +233,24 @@
 
   <!-- ===== 视图：封面 ===== -->
   <section class="screen active cover" id="screen-intro">
-    <div class="kicker"><span class="dot"></span>后会友期 · 友情体质测试</div>
+    <div class="kicker"><span class="dot"></span>友情体质测试 · 八种类型</div>
     <h1 class="serif">你最像<br><em>哪一个</em>？</h1>
     <p class="lead">
-      十八天高原旅行，四对走散的旧友。<br>
-      八个人，八种把朋友弄丢的方式。<br>
-      20 道题，测出你最像谁。
+      有些关系不是吵散的，<br>
+      是慢慢说不清的。<br>
+      20 道题，测出你的友情体质。
     </p>
     <p class="lead lead-2">以及，你最想和谁做朋友。</p>
 
     <div class="cast">
-      <span><i>01</i>张萌</span>
-      <span><i>02</i>马天宇</span>
-      <span><i>03</i>厉娜</span>
-      <span><i>04</i>许飞</span>
-      <span><i>05</i>文吉儿</span>
-      <span><i>06</i>王子璇</span>
-      <span><i>07</i>青稚</span>
-      <span><i>08</i>白小纯</span>
+      <span><i>01</i>直球护短型</span>
+      <span><i>02</i>沉默记事型</span>
+      <span><i>03</i>骄傲等定型</span>
+      <span><i>04</i>执着追问型</span>
+      <span><i>05</i>高浓度唯一型</span>
+      <span><i>06</i>慢半拍独立型</span>
+      <span><i>07</i>理性共赢型</span>
+      <span><i>08</i>嘴硬心软型</span>
     </div>
 
     <div class="cta">
@@ -289,9 +289,8 @@
   <!-- ===== 视图：结果 ===== -->
   <section class="screen" id="screen-result">
     <div class="res-head">
-      <div class="label">你最像</div>
+      <div class="label">你的友情体质是</div>
       <h2 class="res-name serif" id="resName"></h2>
-      <div class="res-type" id="resType"></div>
       <div class="match"><b id="resPct">0</b><span>% 相似度</span></div>
     </div>
 
@@ -327,8 +326,7 @@
     </div>
 
     <p class="footnote">
-      测试依据《后会友期》八位嘉宾在节目中呈现的性格印象设计，结果仅供娱乐。<br>
-      《后会友期》由芒果TV播出。
+      本测试基于八种常见的友情性格原型设计，结果仅供娱乐，不构成专业心理评估。
     </p>
   </section>
 
@@ -340,78 +338,78 @@
 (function(){
   "use strict";
 
-  /* ===== 嘉宾数据：p=像谁，w=想和谁做朋友 ===== */
+  /* ===== 八种类型：p=像谁，w=想和谁做朋友 ===== */
   var GUESTS = [
     {
-      id:"meng", name:"张萌", sub:"", type:"直球护短型",
+      id:"meng", type:"直球护短型",
       tag:"我的关心，都长着刺。",
       desc:"你是把“我在乎你”说成“你怎么又这样”的人。边界感强，敢当面问，也敢替朋友挡枪；最受不了的是被当成外人，一句“这事你没必要知道”就能让你瞬间冷下来。",
       traits:["有话不憋着，难听也先讲出来","朋友被说一句，你能顶回去十句","最怕被排除在外，一句“你别管”就能点着你"],
       line:"当年我话说重了，但我是真的把你当自己人。",
-      wantReason:"你需要一个敢替你拍板、也敢在你被为难时站出来的人。她嘴上不饶人，但从不让你一个人面对。",
+      wantReason:"你需要一个敢替你拍板、也敢在你被为难时站出来的人。嘴上不饶人，但不会让你一个人面对。",
       tip:"你的直率是保护自己，也可能不小心扎到人。下次想说“为你好”之前，先问一句“你需要我怎么做”。"
     },
     {
-      id:"tianyu", name:"马天宇", sub:"", type:"沉默记事型",
+      id:"tianyu", type:"沉默记事型",
       tag:"我什么都没说，但我都记得。",
       desc:"你不擅长表达，却把每个细节都收着：谁不吃香菜，谁那年随口说过想要一个马克杯。冲突一来你先退一步，宁可自己消化，也不想把场面弄难看。",
       traits:["记得别人随口说的小事，却很少提自己的","冲突来了先退一步，习惯说“算了”","关心都藏在动作里，从不说重话"],
       line:"那句“算了”，其实我有一堆话没说。",
-      wantReason:"你需要一个不追问、不评判，却把你随口说的话都记住的人。和他相处，你不用解释自己。",
+      wantReason:"你需要一个不追问、不评判，却把你随口说的话都记住的人。和这样的人相处，你不用解释自己。",
       tip:"你把情绪都收起来了，别人不是不在意，只是不知道。偶尔说一句“我其实有点难受”，关系会近很多。"
     },
     {
-      id:"lina", name:"厉娜", sub:"", type:"骄傲等定型",
+      id:"lina", type:"骄傲等定型",
       tag:"我不是不想你，我是在等你先。",
       desc:"你把尊严看得比和解重。你会把聊天框点开又关掉，会在别人提起TA时轻描淡写地说“早不联系了”，再一个人把当年的事想很多遍。",
       traits:["聊天框点开又关掉，最后什么都没发","嘴上说“早不联系了”，心里想了很多遍","要的不是赢，是对方先承认这段关系值得"],
       line:"我等了很多年，其实只要你一句“我想你了”。",
-      wantReason:"你需要一个安静但一直在的人。她不会天天找你，可你真出事时，她一定出现。",
+      wantReason:"你需要一个安静但一直在的人。不会天天找你，可你真出事时，一定出现。",
       tip:"你把“先开口”当成输，其实那只是把选择权交了出去。想联系就联系，骄傲不会替你留住人。"
     },
     {
-      id:"xufei", name:"许飞", sub:"", type:"执着追问型",
+      id:"xufei", type:"执着追问型",
       tag:"我一定要把那句话问清楚。",
       desc:"你受不了悬而未决。关系一有裂缝，你想的是坐下来把话摊开，哪怕过程难看。你热情、主动、愿意先低头，只是有时用力过猛。",
       traits:["受不了悬而未决，一定要把话问清楚","愿意先低头，也觉得先低头不丢人","用力的时候有点猛，容易把人逼到墙角"],
       line:"我们能不能，把当年那件事说清楚？",
-      wantReason:"你需要一个先伸手的人。他受不了冷战，会把话摊开，不让你在猜测里耗着。",
+      wantReason:"你需要一个愿意先伸手的人。受不了冷战，会把话摊开，不让你在猜测里耗着。",
       tip:"你的执着很珍贵，但追问到第三遍，对方听到的就不是关心而是压力。留一点空间，答案会自己回来。"
     },
     {
-      id:"wenjier", name:"文吉儿", sub:"", type:"高浓度唯一型",
+      id:"wenjier", type:"高浓度唯一型",
       tag:"我要的不是朋友，是“最好的那个”。",
       desc:"你给的感情浓度很高，也希望被同样浓度地回应。你会记得纪念日，会介意TA身边出现新的人，会在心里悄悄给关系排位。",
       traits:["感情给得很满，也希望被同样满地回应","会记得日子，会介意新出现的人","别人说你想太多，你只是把这段关系看得重"],
       line:"我只想知道，那几年我是不是也曾是你最好的朋友。",
-      wantReason:"你需要一个把你放在第一位的人。她给的感情浓度很高，会让你确定自己是被偏爱的那个。",
+      wantReason:"你需要一个把你放在第一位的人。感情浓度很高，会让你确定自己是被偏爱的那个。",
       tip:"把一个人当成唯一，很容易让自己没有退路。多留几个能接住你的地方，你会松弛很多。"
     },
     {
-      id:"wangzixuan", name:"王子璇", sub:"", type:"慢半拍独立型",
+      id:"wangzixuan", type:"慢半拍独立型",
       tag:"我不是不在乎，我是后知后觉。",
       desc:"你不喜欢被关系捆住，也觉得朋友不必唯一。很多情绪要过很久才反应过来，等你想说点什么，对方已经走远了。",
       traits:["不喜欢被关系捆住，觉得朋友不必唯一","情绪总是慢半拍，等反应过来人已经走远","看起来洒脱，其实把舍不得藏在“都挺好”后面"],
       line:"那时候我不懂你在意什么，现在好像懂了一点。",
-      wantReason:"你需要一个不绑架你、也不消耗你的人。和她相处很轻松，各自有生活，见面还是老样子。",
+      wantReason:"你需要一个不绑架你、也不消耗你的人。相处很轻松，各自有生活，见面还是老样子。",
       tip:"你的“都挺好”有时候是一种回避。在意就说，晚一点说，也比永远不说好。"
     },
     {
-      id:"qingzhi", name:"青稚", sub:"张庆波", type:"理性共赢型",
+      id:"qingzhi", type:"理性共赢型",
       tag:"我以为把事做好，关系就不会坏。",
       desc:"你习惯就事论事，目标清楚，讲效率也讲原则。冲突里你先想“怎么解决”，而不是“你难不难过”。你不是冷，只是把感情放在了事情后面。",
       traits:["习惯就事论事，先想怎么解决","讲原则也讲效率，不太会说软话","把感情放在事情后面，回头才发现有人介意"],
       line:"那件事我可能没错，但我确实忽略了你。",
-      wantReason:"你需要一个靠谱、能一起把事做成的人。他不太会哄人，但答应你的事一定做到。",
+      wantReason:"你需要一个靠谱、能一起把事做成的人。不太会哄人，但答应你的事一定做到。",
       tip:"对事不对人没错，但人常常先需要被理解，才听得进道理。先说“我懂你的难处”，再说方案。"
     },
     {
-      id:"baixiaochun", name:"白小纯", sub:"陈礼根", type:"嘴硬心软型",
+      id:"baixiaochun", type:"嘴硬心软型",
       tag:"我说了狠话，但我一直没走。",
       desc:"你情绪来得快，狠话张口就来，转头又替对方带饭、留位置。你较真、孩子气，也最容易心软。你嘴上说“恨比爱长久”，其实最先撑不住的是你。",
       traits:["狠话张口就来，转头又替人带饭","较真、孩子气，也最容易心软","嘴上说“恨比爱长久”，最先撑不住的是你"],
       line:"我那天说的都是气话，你别当真。",
-      wantReason:"你需要一个真诚又热闹的人。他嘴上损你，遇事第一个冲上来，也从不记你的仇。",
+      wantReason:"你需要一个真诚又热闹的人。嘴上损你，遇事第一个冲上来，也不记你的仇。",
       tip:"你的狠话，对方可能真的会记住。生气时先说“我现在有点上头”，比说完再后悔要好。"
     }
   ];
@@ -623,14 +621,7 @@
   }
 
   function renderResult(g, pts, fg){
-    $("resName").innerHTML = "";
-    $("resName").appendChild(document.createTextNode(g.name));
-    if(g.sub){
-      var small = document.createElement("small");
-      small.textContent = "本名 " + g.sub;
-      $("resName").appendChild(small);
-    }
-    $("resType").textContent = g.type;
+    $("resName").textContent = g.type;
     $("resTag").textContent = g.tag;
     $("resDesc").textContent = g.desc;
     $("resLine").textContent = g.line;
@@ -647,8 +638,8 @@
       ul.appendChild(li);
     });
 
-    $("wantName").textContent = fg.name + (fg.sub ? "（" + fg.sub + "）" : "");
-    $("wantType").textContent = "友情类型 · " + fg.type;
+    $("wantName").textContent = fg.type;
+    $("wantType").textContent = "这类人，值得你主动靠近";
     $("wantReason").textContent = fg.wantReason;
     $("tipText").textContent = g.tip;
 
@@ -681,10 +672,8 @@
   }
 
   $("shareBtn").addEventListener("click", function(){
-    var likeName = $("resName").childNodes[0] ? $("resName").childNodes[0].nodeValue : "";
-    var txt = "《后会友期》友情体质测试：" +
-      "我最像" + likeName + "（" + $("resType").textContent + "），" +
-      "最想和" + $("wantName").textContent + "做朋友。你呢？";
+    var txt = "友情体质测试：我的类型是「" + $("resName").textContent + "」，" +
+      "最想和「" + $("wantName").textContent + "」这样的人做朋友。你呢？";
     if(navigator.clipboard && navigator.clipboard.writeText){
       navigator.clipboard.writeText(txt).then(function(){ toast("结果文案已复制"); },
       function(){ fallbackCopy(txt); });
